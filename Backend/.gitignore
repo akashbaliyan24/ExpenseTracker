@@ -1,0 +1,15 @@
+# Node dependencies
+node_modules
+node_modules/.prisma
+node_modules/@prisma 
+
+# Environment variables
+.env.development
+.env.production
+
+# Prisma generated client/engines
+/src/generated/prisma
+
+# OS / Editor / Logs
+.DS_Store
+*.log
