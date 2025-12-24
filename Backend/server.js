@@ -2,11 +2,15 @@ import dotenv from "dotenv"
 import express from "express"
 import cors from "cors"
 import path from "path"
-import cookieParser from "cookie-parser";
+// import cookieParser from "cookie-parser";
 import connectDB from "./config/db.js";
 import authRoute from "./routes/authRoutes.js"
-// Load environment variables
+import { fileURLToPath } from "url";
 
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+// Load environment variables
 const envFile = process.env.NODE_ENV === "production" ? ".env.production" : ".env.development";
 dotenv.config({ path: envFile })
 
@@ -34,6 +38,9 @@ app.get("/", (req, res) => {
 })
 
 app.use("/api/v1/auth",authRoute)
+
+//Serve uploads folder
+app.use("/uploads",express.static(path.join(__dirname,"uploads")))
 const startServer = async () => {
     try {
         await connectDB();
