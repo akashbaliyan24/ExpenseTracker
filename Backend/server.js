@@ -5,6 +5,7 @@ import path from "path"
 // import cookieParser from "cookie-parser";
 import connectDB from "./config/db.js";
 import authRoute from "./routes/authRoutes.js"
+import incomeRoutes from "./routes/incomeRoutes.js"
 import { fileURLToPath } from "url";
 
 
@@ -38,6 +39,7 @@ app.get("/", (req, res) => {
 })
 
 app.use("/api/v1/auth",authRoute)
+app.use("/api/v1/income",incomeRoutes)
 
 //Serve uploads folder
 app.use("/uploads",express.static(path.join(__dirname,"uploads")))
